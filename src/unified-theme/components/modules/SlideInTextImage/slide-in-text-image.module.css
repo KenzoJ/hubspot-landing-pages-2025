@@ -1,0 +1,247 @@
+.hs-elevate-slide-in-text-image {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--hsElevate--slideInTextImage__alignItems, center);
+  justify-content: space-between;
+  -moz-column-gap: var(--hsElevate--spacing--80, 80px);
+  column-gap: var(--hsElevate--spacing--80, 80px);
+
+  @media (width >= 767px) {
+    flex-direction: row;
+  }
+}
+
+.hs-elevate-slide-in-text-image__image-container {
+  margin-block-end: var(--hsElevate--spacing--32, 32px);
+
+  @media (width >= 767px) {
+    width: 55%;
+    order: var(--hsElevate--slideInTextImage__order, 0);
+    margin-block-end: 0;
+  }
+}
+
+/* Default state: Hidden and positioned for animation */
+.hs-elevate-slide-in-text-image__image {
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  visibility: visible;
+  /* Force image to load even when opacity is 0 */
+  content-visibility: visible;
+  contain: layout;
+}
+
+/* When image container is the second child (right position) */
+.hs-elevate-slide-in-text-image__image-container:nth-child(2) .hs-elevate-slide-in-text-image__image {
+  transform: translateX(100px);
+}
+
+/* Animation triggered states */
+.hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__image {
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+.hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__image-container:nth-child(2) .hs-elevate-slide-in-text-image__image {
+  animation: slideInFromRight 0.8s ease-out forwards;
+}
+
+.hs-elevate-slide-in-text-image__image:hover {
+  transform: scale(1.05) !important;
+}
+
+.hs-elevate-slide-in-text-image__content-container {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li,
+  span,
+  div {
+    color: var(--hsElevate--slideInTextImage__textColor);
+  }
+
+  @media (width >= 767px) {
+    width: 45%;
+  }
+}
+
+/* Default hidden states for content */
+.hs-elevate-slide-in-text-image__title {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.hs-elevate-slide-in-text-image__body {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hs-elevate-slide-in-text-image__body > * {
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.hs-elevate-slide-in-text-image__button {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Animated states triggered on scroll */
+.hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__title {
+  animation: fadeInTitle 0.6s ease-out 0.3s forwards;
+}
+
+.hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__body {
+  animation: fadeInBody 0.6s ease-out 0.6s forwards;
+}
+
+.hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__body > * {
+  animation: fadeInBodyContent 0.5s ease-out 0.8s forwards;
+}
+
+.hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__button {
+  animation: slideInButton 0.5s ease-out 1s forwards;
+}
+
+.hs-elevate-slide-in-text-image__button:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Animation keyframes */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInTitle {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInBody {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInBodyContent {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInButton {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fallback for browsers without JS or after timeout */
+.no-js .hs-elevate-slide-in-text-image__image,
+.no-js .hs-elevate-slide-in-text-image__title,
+.no-js .hs-elevate-slide-in-text-image__body,
+.no-js .hs-elevate-slide-in-text-image__body > *,
+.no-js .hs-elevate-slide-in-text-image__button,
+.hs-elevate-slide-in-text-image:not(.animate) .hs-elevate-slide-in-text-image__image {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+
+/* Add a timeout fallback - show elements after 3 seconds if no animation triggered */
+@media (prefers-reduced-motion: no-preference) {
+  .hs-elevate-slide-in-text-image__image {
+    animation: showFallback 0.1s linear 3s forwards;
+  }
+}
+
+@keyframes showFallback {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .hs-elevate-slide-in-text-image__image,
+  .hs-elevate-slide-in-text-image__title,
+  .hs-elevate-slide-in-text-image__body,
+  .hs-elevate-slide-in-text-image__body > *,
+  .hs-elevate-slide-in-text-image__button {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .hs-elevate-slide-in-text-image__image:hover,
+  .hs-elevate-slide-in-text-image__button:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Performance optimization */
+@media (prefers-reduced-motion: no-preference) {
+  .hs-elevate-slide-in-text-image__image,
+  .hs-elevate-slide-in-text-image__title,
+  .hs-elevate-slide-in-text-image__body,
+  .hs-elevate-slide-in-text-image__button {
+    will-change: opacity, transform;
+  }
+  
+  .hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__image,
+  .hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__title,
+  .hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__body,
+  .hs-elevate-slide-in-text-image.animate .hs-elevate-slide-in-text-image__button {
+    will-change: auto;
+  }
+}

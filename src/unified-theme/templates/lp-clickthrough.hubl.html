@@ -233,6 +233,58 @@
       {% end_dnd_module %}
     {% end_dnd_section %}
 
+    {# Sliding Image and Text section #}
+
+    {% dnd_section %} 
+      {% dnd_module
+        path="../components/modules/SlideInTextImage",
+        groupImage={
+          "imagePosition": "right",
+          "image": {
+            "alt": scaffold_content.group_image_and_text_1.image.alt or "",
+            "loading": "lazy",
+            "max_height": scaffold_content.group_image_and_text_1.image.height or 599,
+            "max_width": scaffold_content.group_image_and_text_1.image.width or 779,
+            "size_type": "auto_custom_max",
+            "src": scaffold_content.group_image_and_text_1.image.src or get_asset_url("../images/value-prop-two.png")
+          }
+        },
+        groupContent={
+          "headingAndTextHeadingLevel": "h2",
+          "headingAndTextHeading": "Experience Dynamic Content with Slide-in Animations",
+          "richTextContentHTML": "<p>Watch as content gracefully slides into view, creating an engaging and modern user experience. This enhanced version provides smooth animations while maintaining all the functionality you expect.</p>"
+        },
+        groupButton={
+          "showButton": true,
+          "buttonContentText": "Learn More",
+          "buttonContentLink": {
+            "url": {
+              "href": ""
+            }
+          },
+          "buttonContentShowIcon": true,
+          "buttonContentIcon": {
+            "name": "arrow-right"
+          },
+          "buttonContentIconPosition": "right"
+        },
+        groupStyle={
+          "groupContent": {
+            "sectionStyleVariant": "section_variant_1",
+            "headingStyleVariant": "h2",
+            "verticalAlignment": {
+              "vertical_align": "MIDDLE"
+            }
+          },
+          "groupButton": {
+            "buttonStyleVariant": "primary",
+            "buttonStyleSize": "medium"
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
     {# Testimonial section #}
 
     {% dnd_section
