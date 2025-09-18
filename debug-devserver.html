@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dev Server Debug</title>
+</head>
+<body>
+    <h1>Dev Server API Debug</h1>
+    <div id="debug-output"></div>
+
+    <script>
+        async function debugDevServer() {
+            const output = document.getElementById('debug-output');
+
+            function log(message) {
+                console.log(message);
+                output.innerHTML += '<p>' + message + '</p>';
+            }
+
+            log('=== DEV SERVER DEBUG ===');
+
+            // Try common dev server API endpoints
+            const endpoints = [
+                '/api/templates',
+                '/templates',
+                '/_templates',
+                '/api/modules',
+                '/modules',
+                '/_modules',
+                '/api/partials',
+                '/partials',
+                '/_partials',
+                '/api/project',
+                '/_dev-server/templates',
+                '/_dev-server/api/templates'
+            ];
+
+            for (const endpoint of endpoints) {
+                try {
+                    log(`Trying endpoint: ${endpoint}`);
+                    const response = await fetch(endpoint);
+                    log(`Status: ${response.status}`);
+
+                    if (response.ok) {
+                        const data = await response.text();
+                        log(`Response (first 200 chars): ${data.substring(0, 200)}...`);
+
+                        try {
+                            const json = JSON.parse(data);
+                            log(`JSON response with ${Object.keys(json).length} keys`);
+                            if (json.templates) log(`Templates found: ${json.templates.length}`);
+                            if (Array.isArray(json)) log(`Array with ${json.length} items`);
+                        } catch (e) {
+                            log('Response is not JSON');
+                        }
+                    }
+                } catch (error) {
+                    log(`Error: ${error.message}`);
+                }
+                log('---');
+            }
+
+            // Check for common dev server UI files
+            log('Checking for dev server UI resources...');
+            const uiResources = [
+                '/assets/index.js',
+                '/app/assets/index.js',
+                '/_dev-server/app.js',
+                '/static/js/main.js'
+            ];
+
+            for (const resource of uiResources) {
+                try {
+                    const response = await fetch(resource);
+                    log(`UI Resource ${resource}: ${response.status}`);
+                } catch (error) {
+                    log(`UI Resource ${resource}: Error - ${error.message}`);
+                }
+            }
+        }
+
+        // Run debug on page load
+        window.addEventListener('load', debugDevServer);
+    </script>
+</body>
+</html>

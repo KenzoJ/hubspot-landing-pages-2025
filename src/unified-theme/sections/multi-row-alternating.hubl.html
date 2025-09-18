@@ -30,7 +30,7 @@
 
 {% set template_translations = load_translations("../templates/_locales", html_lang, "en") %}
 {% import "../helpers/variables.hubl.html" %}
-{% set section_variant = context.section_variant or "section_variant_1" %}
+{% set section_variant = context.section_variant or "section_variant_3" %}
 {% set image_and_text_one_description = "<p>{{ context.group[0].content or scaffold_content.group_image_and_text_one.description or template_translations.section_multi_row_alternating_row_one_content.message }}</p>" %}
 {% set image_and_text_two_description = "<p>{{ context.group[1].content or scaffold_content.group_image_and_text_two.description or template_translations.section_multi_row_alternating_row_two_content.message }}</p>" %}
 {% set image_and_text_three_description = "<p>{{ context.group[2].content or scaffold_content.group_image_and_text_three.description or template_translations.section_multi_row_alternating_row_three_content.message }}</p>" %}
@@ -38,7 +38,7 @@
 {# Section #}
 
 {% dnd_section
-  background_color={{ context.background_color }},
+  background_color={{ context.background_color or dark_section_1_background_color  }},
   padding={
     "top": 0,
     "bottom": 0

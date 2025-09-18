@@ -3878,5 +3878,210 @@
     "message": "Simply contact us through our website or give us a call. We'll schedule a consultation to understand your needs and provide a customized quote.",
     "description": "",
     "placeholders": null
+  },
+  "cj_template_tag_line": {
+    "message": "CJ's Landing Page",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_banner_heading": {
+    "message": "Welcome to CJ's Custom Landing Page",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_banner_paragraph": {
+    "message": "Experience the power of personalized marketing solutions designed specifically for your needs. Let's transform your digital presence together.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_banner_button_text": {
+    "message": "Get Started Now",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_logo_gallery_content": {
+    "message": "Trusted by innovative companies worldwide",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_features_label": {
+    "message": "Our Solutions",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_features_heading": {
+    "message": "Elevate Your Business with CJ's Solutions",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_card_one_heading": {
+    "message": "Strategic Planning",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_card_one_content": {
+    "message": "<p>Develop comprehensive strategies that align with your business goals and drive measurable results.</p>",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_card_two_heading": {
+    "message": "Digital Innovation",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_card_two_content": {
+    "message": "<p>Leverage cutting-edge technology and creative solutions to stay ahead of the competition.</p>",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_card_three_heading": {
+    "message": "Performance Analytics",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_card_three_content": {
+    "message": "<p>Track and optimize your campaigns with advanced analytics and real-time performance insights.</p>",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_testimonial_one_quote": {
+    "message": "Working with CJ has been a game-changer for our business. The strategic approach and innovative solutions have exceeded our expectations.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_testimonial_one_author_name": {
+    "message": "Alex Thompson",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_testimonial_one_author_title": {
+    "message": "CEO @ TechForward Solutions",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_testimonial_two_quote": {
+    "message": "The results speak for themselves. Our ROI has increased by 300% since implementing CJ's recommendations.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_testimonial_two_author_name": {
+    "message": "Maria Rodriguez",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_testimonial_two_author_title": {
+    "message": "Marketing Director @ GrowthLab",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_collaboration_heading": {
+    "message": "Seamless Team Collaboration",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_collaboration_content": {
+    "message": "Foster better communication and coordination across your entire team with our collaborative tools and streamlined workflows.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_collaboration_button_text": {
+    "message": "Learn More",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_content_creation_heading": {
+    "message": "Dynamic Content Creation",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_content_creation_content": {
+    "message": "Create compelling content that resonates with your audience and drives engagement across all marketing channels.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_content_creation_button_text": {
+    "message": "Explore Features",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_multichannel_heading": {
+    "message": "Multi-Channel Marketing Excellence",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_multichannel_content": {
+    "message": "Manage and optimize your marketing campaigns across multiple channels from a single, unified platform.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_multichannel_button_text": {
+    "message": "See How It Works",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_heading": {
+    "message": "Frequently Asked Questions",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_question_one": {
+    "message": "What makes CJ's approach different?",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_answer_one": {
+    "message": "Our personalized approach focuses on understanding your unique business needs and creating customized solutions that deliver measurable results.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_question_two": {
+    "message": "How quickly can I see results?",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_answer_two": {
+    "message": "Most clients start seeing improvements within the first 30 days, with significant results typically achieved within 90 days of implementation.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_question_three": {
+    "message": "Do you work with businesses of all sizes?",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_answer_three": {
+    "message": "Yes, we work with startups, growing businesses, and established enterprises, tailoring our services to match your specific needs and budget.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_question_four": {
+    "message": "What kind of support do you provide?",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_answer_four": {
+    "message": "We provide comprehensive support including strategy development, implementation guidance, performance monitoring, and ongoing optimization.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_question_five": {
+    "message": "How do you measure success?",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_answer_five": {
+    "message": "Success is measured through key performance indicators aligned with your business goals, including ROI, conversion rates, and revenue growth.",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_question_six": {
+    "message": "Can I get a customized proposal?",
+    "description": "",
+    "placeholders": null
+  },
+  "cj_template_faq_answer_six": {
+    "message": "Absolutely! Contact us to schedule a consultation where we'll assess your needs and create a customized proposal tailored to your objectives.",
+    "description": "",
+    "placeholders": null
   }
 }

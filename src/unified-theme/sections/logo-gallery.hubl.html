@@ -52,7 +52,7 @@
 {# Section #}
 
 {% dnd_section
-  background_color={{ context.background_color }},
+  background_color={{ context.background_color or dark_section_1_background_color  }},
   padding={
     "top": section_vertical_spacing_extra_small,
     "bottom": section_vertical_spacing_extra_small

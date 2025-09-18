@@ -19,7 +19,7 @@
     "react-dom": "^18"
   },
   "devDependencies": {
-    "@hubspot/cms-dev-server": "^1.0.0",
+    "@hubspot/cms-dev-server": "^1.0.38",
     "@testing-library/react": "^16",
     "@vitejs/plugin-react": "^4"
   }
