@@ -128,6 +128,7 @@
     {% include_dnd_partial
       path="../sections/multi-row-alternating.hubl.html",
       context={
+        "section_variant": "section_variant_4",
         "group": [
           {
             "heading": {
@@ -213,8 +214,23 @@
     {# CJ test FAQ section #}
 
     {% include_dnd_partial
-      path="../sections/faq-v2-dark.hubl.html",
-      
+      path="../sections/faq-v2.hubl.html",
+      context={
+        "faqs_v2": [
+          {
+            "title": "Placeholder FAQ Question 1",
+            "content": "This is a placeholder answer for the first frequently asked question. Replace this with actual content."
+          },
+          {
+            "title": "Placeholder FAQ Question 2",
+            "content": "This is a placeholder answer for the second frequently asked question. Replace this with actual content."
+          },
+          {
+            "title": "Placeholder FAQ Question 3",
+            "content": "This is a placeholder answer for the third frequently asked question. Replace this with actual content."
+          }
+        ]
+      }
     %}
   {# CJ test Dark testimonial card section #}
 

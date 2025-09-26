@@ -53,38 +53,6 @@
     ]
   },
   {
-    "name": "group_faq_four",
-    "type": "group",
-    "children": [
-      {
-        "name": "question",
-        "type": "text",
-        "description": "The fourth frequently asked question that the customer might have."
-      },
-      {
-        "name": "answer",
-        "type": "text",
-        "description": "The answer to the fourth frequently asked question that the customer might have."
-      }
-    ]
-  },
-  {
-    "name": "group_faq_five",
-    "type": "group",
-    "children": [
-      {
-        "name": "question",
-        "type": "text",
-        "description": "The fifth frequently asked question that the customer might have."
-      },
-      {
-        "name": "answer",
-        "type": "text",
-        "description": "The answer to the fifth frequently asked question that the customer might have."
-      }
-    ]
-  },
-  {
     "name": "anchor",
     "type": "anchor",
     "description": "An anchor id for the faq section"

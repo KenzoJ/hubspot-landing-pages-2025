@@ -1,6 +1,6 @@
 {
   "name": "@hubspot/elevate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "HubSpot's default CMS theme: Elevate",
   "scripts": {
     "build": "vite build",

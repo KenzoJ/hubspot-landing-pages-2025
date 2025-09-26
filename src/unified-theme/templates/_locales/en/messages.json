@@ -74,11 +74,6 @@
     "description": "",
     "placeholders": null
   },
-  "shared_faq_answer_1": {
-    "message": "Our digital marketing agency offers services such as social media management, search engine optimization (SEO), pay-per-click advertising, content marketing, email marketing, and website design and development.",
-    "description": "",
-    "placeholders": null
-  },
   "shared_faq_answer_2": {
     "message": "Our agency can help your business grow by increasing your online visibility, driving website traffic, generating leads, improving brand awareness, and ultimately increasing sales and revenue through targeted digital marketing strategies.",
     "description": "",
@@ -1534,16 +1529,6 @@
     "description": "",
     "placeholders": null
   },
-  "section_faq_question_four": {
-    "message": "Can you track the performance of digital marketing campaigns?",
-    "description": "",
-    "placeholders": null
-  },
-  "section_faq_question_five": {
-    "message": "What sets your digital marketing agency apart from others in the industry?",
-    "description": "",
-    "placeholders": null
-  },
   "section_heading_with_three_cards_label": {
     "message": "Our services",
     "description": "",
@@ -2901,21 +2886,6 @@
   },
   "lp_resource_download_one_faq_question_three": {
     "message": "Do you provide customized solutions for different businesses?",
-    "description": "",
-    "placeholders": null
-  },
-  "lp_resource_download_one_faq_question_four": {
-    "message": "Can you track the performance of digital marketing campaigns?",
-    "description": "",
-    "placeholders": null
-  },
-  "lp_resource_download_one_faq_question_five": {
-    "message": "What sets your digital marketing agency apart from others in the industry?",
-    "description": "",
-    "placeholders": null
-  },
-  "lp_resource_download_one_faq_question_six": {
-    "message": "How do I get a quote for a project?",
     "description": "",
     "placeholders": null
   },

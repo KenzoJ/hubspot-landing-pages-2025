@@ -20,6 +20,14 @@
     - faqs[0-4].title: The question for each FAQ item.
     - faqs[0-4].content: The answer for each FAQ item.
     - card_variant: The variant of the card style.
+            {
+              "title": context.faqs[3].title or scaffold_content.group_faq_four.question or template_translations.section_faq_question_four.message,
+              "richTextContentHTML": context.faqs[3].content or scaffold_content.group_faq_four.answer or template_translations.section_faq_answer.message
+            },
+            {
+              "title": context.faqs[4].title or scaffold_content.group_faq_five.question or template_translations.section_faq_question_five.message,
+              "richTextContentHTML": context.faqs[4].content or scaffold_content.group_faq_five.answer or template_translations.section_faq_answer.message
+            }
 #}
 
 {# Section variables #}
@@ -72,14 +80,6 @@
             {
               "title": context.faqs[2].title or scaffold_content.group_faq_three.question or template_translations.section_faq_question_three.message,
               "richTextContentHTML": context.faqs[2].content or scaffold_content.group_faq_three.answer or template_translations.section_faq_answer.message
-            },
-            {
-              "title": context.faqs[3].title or scaffold_content.group_faq_four.question or template_translations.section_faq_question_four.message,
-              "richTextContentHTML": context.faqs[3].content or scaffold_content.group_faq_four.answer or template_translations.section_faq_answer.message
-            },
-            {
-              "title": context.faqs[4].title or scaffold_content.group_faq_five.question or template_translations.section_faq_question_five.message,
-              "richTextContentHTML": context.faqs[4].content or scaffold_content.group_faq_five.answer or template_translations.section_faq_answer.message
             }
           ],
           groupStyle={

@@ -18,6 +18,7 @@
     - image.show_image: Whether to show an image alongside the testimonial.
     - image.image: The image to display alongside the testimonial.
     - link.text: The text to display for the testimonial link.
+HubSpot’s CMS React system is built on top of Vite, which can lead to complications when depending on other package that have misconfigured ESM exports. Relatedly, some packages that advertise CJS exports (i.e., package.json export / type) may actually include ESM import and export syntax (e.g., @mui/material@5.15.10). This can lead to situations where Vite’s compiler outputs an import to that package’s file in a node/modules..., which results in a runtime syntax error when the code is run. However, with build health checks, HubSpot can ensure that the problem is discovered at build-time rather than by visitors at runtime.
     - link.url: The URL for the testimonial.
     - card_style_variant: The variant of the card style.
 #}
