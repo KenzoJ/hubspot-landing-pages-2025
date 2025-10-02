@@ -119,7 +119,7 @@
       path="../sections/logo-gallery.hubl.html",
       context={
         "content": scaffold_content.group_logo_gallery.content or template_translations.cj_template_logo_gallery_content.message,
-        "logo_colors": "dark"
+        "logo_colors": "light"
       }
     %}
 
@@ -191,25 +191,47 @@
       }
     %}
 
-    {# test cj case-studies section #}
+    {# new sliding case studies  section #}
 
-    {% include_dnd_partial
-      path="../sections/testimonial.hubl.html",
-      context={
-        "background_color": dark_section_1_background_color,
-        "quote": scaffold_content.group_testimonial.quote or template_translations.lp_meeting_booking_one_testimonial_quote.message,
-        "author": {
-          "name": scaffold_content.group_testimonial.author_name or template_translations.shared_testimonials_author_name_1.message,
-          "title": scaffold_content.group_testimonial.author_title or template_translations.shared_testimonials_author_title_1.message,
-        },
-        "image": scaffold_content.group_testimonial.author_image,
-        "testimonial_link": {
-          "text": scaffold_content.group_testimonial.link_text or template_translations.shared_testimonials_link_text.message,
-          "url": scaffold_content.group_testimonial.link.url.href or ""
-        },
-        "card_style_variant": "card_variant_3"
-      }
+    {% dnd_section
+      background_color={{ dark_section_1_background_color }}
     %}
+      {% dnd_module
+        path="../components/modules/TestimonialSlider",
+        groupTestimonial=[
+          {
+            "groupQuote": {
+              "quote": "When First We Feast needed to find the perfect studio location in New York City for their growing media operations, they turned to GreenlightGO for expert guidance. Click here to discover how GreenlightGO's location specialists helped Sean Evans and his team secure an ideal production space that met all their technical requirements and budget constraints."
+            },
+            "groupAuthor": {
+              "authorName": "Sean Evans",
+              "authorTitle": "CEO of First We Feast",
+              "authorImage": {}
+            },
+            "groupImage": {
+              "showImage": true,
+              "image": {
+                "alt": "",
+                "loading": "lazy",
+                "max_height": 300,
+                "max_width": 300,
+                "size_type": "auto_custom_max",
+                "src": get_asset_url("../images/seanevans.jpg")
+              }
+            },
+            "groupLink": {
+              "linkText": template_translations.shared_testimonials_link_text.message,
+              "link": {}
+            }
+          }
+        ],
+        groupStyle={
+          shape: "sharp",
+          cardStyleVariant: "card_variant_2"
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
 
     {# CJ test FAQ section #}
 
@@ -218,21 +240,29 @@
       context={
         "faqs_v2": [
           {
-            "title": "Placeholder FAQ Question 1",
-            "content": "This is a placeholder answer for the first frequently asked question. Replace this with actual content."
+            "title": "What are the benefits of booking through GreenlightGO?",
+            "content": "Book what you need based on your project, and quickly. Every facility and its equipment is vetted to ensure the utmost quality and consistency." 
           },
           {
-            "title": "Placeholder FAQ Question 2",
-            "content": "This is a placeholder answer for the second frequently asked question. Replace this with actual content."
+            "title": "How much does GreenlightGO cost to use?",
+            "content": "GreenlightGO is paid by our trusted network of partner vendors. There is no cost for you to reach out to us."
           },
           {
-            "title": "Placeholder FAQ Question 3",
-            "content": "This is a placeholder answer for the third frequently asked question. Replace this with actual content."
+            "title": "Does GreenlightGO offer 'X'?",
+            "content": "Our team of industry sherpas can help you with virtually any production need you have. When in doubt, reach out to our team free of charge."
           }
         ]
       }
     %}
   {# CJ test Dark testimonial card section #}
+
+  {#
+    Context variables
+      - section_variant: The variant of the section style.
+      - testimonials[0-2].quote: The testimonial quote text.
+      - testimonials[0-2].author_name: The name of the testimonial author.
+      - testimonials[0-2].author_title: The title of the testimonial author.
+  #}
 
   {% include_dnd_partial
     path="../sections/testimonial-cards-dark-v1.hubl.html",
@@ -241,13 +271,28 @@
       "vertical_spacing": section_vertical_spacing_small,
       "testimonials": [
         {
-          "quote": scaffold_content.group_testimonials.testimonial_one or template_translations.lp_event_signup_one_testimonial_one_text.message
+          "quote": "Production is full of obstacles and complications. But with the GreenlightGO team, we had a partner that was committed to connecting us with the resources to film safely and efficiently. We wouldn't have been able to resume shooting without them.",
+          "author_name": "Karl Frankenfield",
+          "author_title": "Producer @ Younger",
+          "image": get_asset_url("../images/karlfrankenfield.jpg"),
+          "max_height": 80,
+          "max_width": 80
         },
         {
-          "quote": scaffold_content.group_testimonials.testimonial_two or template_translations.lp_event_signup_one_testimonial_two_text.message
+          "quote": "I have now worked with GreenlightGO on several network shows, and I always feel at ease due to the quality of care and level of expertise they bring to each project. From their ability to find the perfect production space to the amount of time and money they save, I always feel fully supported.",
+          "author_name": "Leslie Richardson",
+          "author_title": "Line Producer/ EIC @ Vice Media",
+          "image": get_asset_url("../images/lesleyrichardson.jpg"),
+          "max_height": 80,
+          "max_width": 80
         },
         {
-          "quote": scaffold_content.group_testimonials.testimonial_three or template_translations.lp_event_signup_one_testimonial_three_text.message
+          "quote": "GreenlightGO's team understands the needs and pace of Film / TV Production.  They keep chasing down leads, facilitating paperwork and communication until they get it right.  They've worked a couple absolute miracles for me so they're my first and only recommendation.",
+          "author_name": "Zach Halley",
+          "author_title": "Consulting Producer",
+          "image": get_asset_url("../images/zachhalley.jpg"),
+          "max_height": 80,
+          "max_width": 80
         }
       ]
     }

@@ -75,8 +75,8 @@
               "image": {
                 "alt": "",
                 "loading": "lazy",
-                "max_height": context.image.height or scaffold_content.group_testimonial_1.customer_logo.height or 31,
-                "max_width": context.image.width or scaffold_content.group_testimonial_1.customer_logo.width or 160,
+                "max_height": context.testimonials[0].max_height or context.image.height or scaffold_content.group_testimonial_1.customer_logo.height or 31,
+                "max_width": context.testimonials[0].max_width or context.image.width or scaffold_content.group_testimonial_1.customer_logo.width or 160,
                 "size_type": "auto_custom_max",
                 "src": context.testimonials[0].image or scaffold_content.group_testimonial_1.customer_logo.src or get_asset_url("../images/reviluxify-light.png")
               }
@@ -98,10 +98,10 @@
               "image": {
                 "alt": "",
                 "loading": "lazy",
-                "max_height": context.image.height or scaffold_content.group_testimonial_2.customer_logo.height or 30,
-                "max_width": context.image.width or scaffold_content.group_testimonial_2.customer_logo.width or 160,
+                "max_height": context.testimonials[1].max_height or context.image.height or scaffold_content.group_testimonial_2.customer_logo.height or 30,
+                "max_width": context.testimonials[1].max_width or context.image.width or scaffold_content.group_testimonial_2.customer_logo.width or 160,
                 "size_type": "auto_custom_max",
-                "src": context.testimonials[0].image or scaffold_content.group_testimonial_2.customer_logo.src or get_asset_url("../images/zyntellix-light.png")
+                "src": context.testimonials[1].image or scaffold_content.group_testimonial_2.customer_logo.src or get_asset_url("../images/zyntellix-light.png")
               }
             },
             "groupContent": {
@@ -121,10 +121,10 @@
               "image": {
                 "alt": "",
                 "loading": "lazy",
-                "max_height": context.image.height or scaffold_content.group_testimonial_3.customer_logo.height or 30,
-                "max_width": context.image.width or scaffold_content.group_testimonial_3.customer_logo.width or 160,
+                "max_height": context.testimonials[2].max_height or context.image.height or scaffold_content.group_testimonial_3.customer_logo.height or 30,
+                "max_width": context.testimonials[2].max_width or context.image.width or scaffold_content.group_testimonial_3.customer_logo.width or 160,
                 "size_type": "auto_custom_max",
-                "src": context.testimonials[0].image or scaffold_content.group_testimonial_3.customer_logo.src or get_asset_url("../images/crypturon-light.png")
+                "src": context.testimonials[2].image or scaffold_content.group_testimonial_3.customer_logo.src or get_asset_url("../images/crypturon-light.png")
               }
             },
             "groupContent": {
