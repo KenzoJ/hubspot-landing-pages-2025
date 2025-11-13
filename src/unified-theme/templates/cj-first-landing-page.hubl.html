@@ -105,7 +105,7 @@
           "max_height": scaffold_content.group_banner.feature_image.height or 473,
           "max_width": scaffold_content.group_banner.feature_image.width or 1232,
           "size_type": "auto_custom_max",
-          "src": scaffold_content.group_banner.feature_image.src or get_asset_url("../images/dashboard.png"),
+          "src": scaffold_content.group_banner.feature_image.src or get_asset_url("../images/projects-posters.png"),
         },
         horizontal_alignment="CENTER"
       %}
@@ -221,7 +221,14 @@
             },
             "groupLink": {
               "linkText": template_translations.shared_testimonials_link_text.message,
-              "link": {}
+              "link": {
+                "url": {
+                  "href": "http://greenlightgo-46222981.hubspotpagebuilder.com/case-studies/first-we-feast-case-study",
+                  "type": "EXTERNAL"
+                },
+                "open_in_new_tab": true,
+                "no_follow": false
+              }
             }
           }
         ],
