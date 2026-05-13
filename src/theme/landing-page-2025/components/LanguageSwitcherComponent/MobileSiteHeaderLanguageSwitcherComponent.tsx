@@ -4,7 +4,7 @@ import cx, { staticWithModule } from '../utils/classnames.js';
 import { createComponent } from '../utils/create-component.js';
 import { useState, useRef, useMemo } from 'react';
 import { getLanguageDisplayName, shouldDisplayLanguageSwitcher, createTranslationsArrayAsObject } from './utils.js';
-import LanguageOptions from './LanguageOptions.jsx';
+import LanguageOptions from './LanguageOptions.js';
 import { LanguageSwitcherProps } from '../types/language.js';
 import { useLanguageVariants, Icon } from '@hubspot/cms-components';
 import GlobeIcon from './assets/Globe.js';

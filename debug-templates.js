@@ -3,7 +3,7 @@ const path = require('path');
 
 console.log('=== TEMPLATE DISCOVERY DEBUG ===');
 
-const templatesDir = './src/unified-theme/templates';
+const templatesDir = './src/theme/landing-page-2025/templates';
 console.log('Templates directory:', path.resolve(templatesDir));
 
 // Check if templates directory exists and is readable
@@ -56,14 +56,14 @@ try {
 
 // Check if package.json and theme.json are accessible
 try {
-  const packageJson = JSON.parse(fs.readFileSync('./src/unified-theme/package.json', 'utf8'));
+  const packageJson = JSON.parse(fs.readFileSync('./src/theme/landing-page-2025/package.json', 'utf8'));
   console.log('\npackage.json start script:', packageJson.scripts?.start);
 } catch (error) {
   console.error('Error reading package.json:', error.message);
 }
 
 try {
-  const themeJson = JSON.parse(fs.readFileSync('./src/unified-theme/theme.json', 'utf8'));
+  const themeJson = JSON.parse(fs.readFileSync('./src/theme/landing-page-2025/theme.json', 'utf8'));
   console.log('theme.json preview_path:', themeJson.preview_path);
 } catch (error) {
   console.error('Error reading theme.json:', error.message);

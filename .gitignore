@@ -136,7 +136,9 @@ src/images/img-src/**/*.*
 /fields.json
 
 # Css Dist Directory
-src/unified-theme/assets/dist/
+src/theme/landing-page-2025/assets/dist/
 
 # Storybook build output
 cms-elevate-theme-static-assets/dist/
+
+archive/

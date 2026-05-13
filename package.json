@@ -1,17 +1,17 @@
 {
-  "name": "@hubspot/elevate",
+  "name": "landing-page-2025",
   "version": "1.0.1",
-  "description": "HubSpot's default CMS theme: Elevate",
+  "description": "GreenlightGO's hubspot theme for landing pages based on the build-in Hubspot Theme: Elevate",
   "scripts": {
     "build": "vite build",
     "upload": "hs project upload",
     "build-upload": "vite build && hs project upload",
-    "yarn-start": "cd src/unified-theme && yarn start",
-    "npm-start": "cd src/unified-theme && npm run start",
+    "yarn-start": "cd src/theme/landing-page-2025 && yarn start",
+    "npm-start": "cd src/theme/landing-page-2025 && npm run start",
     "test": "vitest",
     "test-verbose": "vitest --reporter verbose",
-    "npm-install:all": "npm install && npm install --prefix src/unified-theme",
-    "yarn-install:all": "yarn && cd src/unified-theme && yarn install"
+    "npm-install:all": "npm install && npm install --prefix src/theme/landing-page-2025",
+    "yarn-install:all": "yarn && cd src/theme/landing-page-2025 && yarn install"
   },
   "author": "HubSpot Content Assets Team",
   "license": "Apache-2.0",

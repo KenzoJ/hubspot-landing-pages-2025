@@ -10,19 +10,19 @@ export default defineConfig({
   plugins: [HublPostCSSCleaner()],
   publicDir: './dist/',
   build: {
-    outDir: './src/unified-theme/assets/dist',
+    outDir: './src/theme/landing-page-2025/assets/dist',
     minify: false,
     rollupOptions: {
       watch: {
-        include: ['./src/unified-theme/assets/_hs/css/**/*'],
+        include: ['./src/theme/landing-page-2025/assets/_hs/css/**/*'],
       },
       input: {
-        main: './src/unified-theme/assets/_hs/css/main.hubl.css',
-        caseStudies: './src/unified-theme/assets/_hs/css/templates/case-studies.hubl.css',
-        system: './src/unified-theme/assets/_hs/css/templates/system.hubl.css',
-        blog: './src/unified-theme/assets/_hs/css/templates/blog.hubl.css',
-        podcastListing: './src/unified-theme/assets/_hs/css/templates/podcast-listing.hubl.css',
-        podcastDetail: './src/unified-theme/assets/_hs/css/templates/podcast-detail.hubl.css',
+        main: './src/theme/landing-page-2025/assets/_hs/css/main.hubl.css',
+        caseStudies: './src/theme/landing-page-2025/assets/_hs/css/templates/case-studies.hubl.css',
+        system: './src/theme/landing-page-2025/assets/_hs/css/templates/system.hubl.css',
+        blog: './src/theme/landing-page-2025/assets/_hs/css/templates/blog.hubl.css',
+        podcastListing: './src/theme/landing-page-2025/assets/_hs/css/templates/podcast-listing.hubl.css',
+        podcastDetail: './src/theme/landing-page-2025/assets/_hs/css/templates/podcast-detail.hubl.css',
       },
       output: {
         assetFileNames: 'css/[name].[ext]',

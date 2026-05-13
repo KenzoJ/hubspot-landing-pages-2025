@@ -12,15 +12,15 @@ export default defineConfig({
   resolve: {
     alias: {
       // Use browser ESM version of styled-components to avoid CommonJS issues
-      'styled-components': path.resolve('./src/unified-theme/node_modules/styled-components/dist/styled-components.browser.esm.js'),
-      // Resolve React from unified-theme directory since tests run from root but dependencies are in subdirectory
-      'react': path.resolve('./src/unified-theme/node_modules/react'),
-      'react-dom': path.resolve('./src/unified-theme/node_modules/react-dom'),
+      'styled-components': path.resolve('./src/theme/landing-page-2025/node_modules/styled-components/dist/styled-components.browser.esm.js'),
+      // Resolve React from theme directory since tests run from root but dependencies are in subdirectory
+      'react': path.resolve('./src/theme/landing-page-2025/node_modules/react'),
+      'react-dom': path.resolve('./src/theme/landing-page-2025/node_modules/react-dom'),
       '@testing-library/jest-dom': path.resolve(
-        './src/unified-theme/node_modules/@testing-library/jest-dom'
+        './src/theme/landing-page-2025/node_modules/@testing-library/jest-dom'
       ),
       '@testing-library/react': path.resolve(
-        './src/unified-theme/node_modules/@testing-library/react'
+        './src/theme/landing-page-2025/node_modules/@testing-library/react'
       ),
     },
   }

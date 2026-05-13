@@ -6,8 +6,8 @@
 import styles from './language-switcher.module.css';
 import cx, { staticWithModule } from '../utils/classnames.js';
 import { createComponent } from '../utils/create-component.js';
-import { shouldDisplayLanguageSwitcher, getLanguageDisplayName, createTranslationsArrayAsObject } from './utils.jsx';
-import LanguageOptions from './LanguageOptions.jsx';
+import { shouldDisplayLanguageSwitcher, getLanguageDisplayName, createTranslationsArrayAsObject } from './utils.js';
+import LanguageOptions from './LanguageOptions.js';
 import { LanguageSwitcherProps } from '../types/language.js';
 import { useState, MouseEvent as ReactMouseEvent, useMemo } from 'react';
 import { useLanguageVariants, Icon } from '@hubspot/cms-components';
