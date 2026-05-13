@@ -15,6 +15,13 @@ export default defineConfig({
       'styled-components': path.resolve('./src/unified-theme/node_modules/styled-components/dist/styled-components.browser.esm.js'),
       // Resolve React from unified-theme directory since tests run from root but dependencies are in subdirectory
       'react': path.resolve('./src/unified-theme/node_modules/react'),
+      'react-dom': path.resolve('./src/unified-theme/node_modules/react-dom'),
+      '@testing-library/jest-dom': path.resolve(
+        './src/unified-theme/node_modules/@testing-library/jest-dom'
+      ),
+      '@testing-library/react': path.resolve(
+        './src/unified-theme/node_modules/@testing-library/react'
+      ),
     },
   }
 });

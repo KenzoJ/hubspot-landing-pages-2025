@@ -1,0 +1,333 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: CJ's First Landing Page
+  goals: [GET_CALLBACKS]
+  screenshotPath: ../images/template-previews/lp-information-request-one.png
+  scaffoldSchemaPath: ./schemas/lp-information-request-one.scaffold_schema.json
+-->
+{% extends "./layouts/base.hubl.html" %}
+
+{% block header %}
+  {% global_partial path="./partials/lp-header.hubl.html" %}
+{% endblock header %}
+
+
+{% block body %}
+  {% dnd_area "dnd_area"
+    label="Main section"
+  %}
+
+    {# Hero banner section #}
+
+    {% dnd_section
+      background_color={{ dark_section_1_background_color }},
+      max_width={{ section_width_medium }},
+      padding={
+        "bottom": section_vertical_spacing_extra_small
+      }
+    %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../components/modules/Heading",
+            headingAndTextHeadingLevel="h1",
+            headingAndTextHeading={{ scaffold_content.group_banner.heading or template_translations.cj_template_banner_heading.message }},
+            groupStyle={
+              "alignment": {
+                "text_align": "CENTER"
+              },
+              "headingStyleVariant": "display_2",
+              "sectionStyleVariant": "section_variant_4"
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../components/modules/RichText",
+            groupStyle={
+              "sectionStyleVariant": "section_variant_4"
+            }
+          %}
+            {% module_attribute "richTextContentHTML" %}
+              <div style="text-align: center;">
+                <p>{{ scaffold_content.group_banner.description or template_translations.cj_template_banner_paragraph.message }}</p>
+              </div>
+            {% end_module_attribute %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../components/modules/Button",
+            groupButtons=[
+              {
+                "buttonContentText": scaffold_content.group_banner.button_text or template_translations.cj_template_banner_button_text.message,
+                "buttonContentLink": {
+                  "url": {
+                    "href": scaffold_content.group_banner.button_link.url.href or ""
+                  }
+                },
+                "buttonContentShowIcon": false,
+                "buttonContentIcon": {
+                  "name": "arrow-right"
+                },
+                "buttonContentIconPosition": "right"
+              }
+            ],
+            groupStyle={
+              "alignment": {
+                "horizontal_align": "CENTER"
+              },
+              "buttonStyleSize": "medium",
+              "buttonStyleVariant": "tertiary"
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# Hero banner image section #}
+
+    {% dnd_section
+      background_color={{ dark_section_1_background_color }},
+      padding={
+        "top": 0,
+        "bottom": 0
+      }
+    %}
+      {% dnd_module
+        path="@hubspot/linked_image",
+        img={
+          "alt": scaffold_content.group_banner.feature_image.alt or "",
+          "loading": "eager",
+          "max_height": scaffold_content.group_banner.feature_image.height or 473,
+          "max_width": scaffold_content.group_banner.feature_image.width or 1232,
+          "size_type": "auto_custom_max",
+          "src": scaffold_content.group_banner.feature_image.src or get_asset_url("../images/projects-posters.png"),
+        },
+        horizontal_alignment="CENTER"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+
+    {# Logo gallery section #}
+
+    {% include_dnd_partial
+      path="../sections/logo-gallery.hubl.html",
+      context={
+        "content": scaffold_content.group_logo_gallery.content or template_translations.cj_template_logo_gallery_content.message,
+        "logo_colors": "light"
+      }
+    %}
+
+    {# Multi-row alternating section #}
+
+    {% include_dnd_partial
+      path="../sections/multi-row-alternating.hubl.html",
+      context={
+        "section_variant": "section_variant_4",
+        "group": [
+          {
+            "heading": {
+              "text": scaffold_content.group_collaboration.heading or template_translations.cj_template_collaboration_heading.message
+            },
+            "content": scaffold_content.group_collaboration.content or template_translations.cj_template_collaboration_content.message,
+            "image": {
+              "src": scaffold_content.group_collaboration.collaboration_visual.image.src,
+              "alt": scaffold_content.group_collaboration.collaboration_visual.image.alt,
+              "width": scaffold_content.group_collaboration.collaboration_visual.image.width,
+              "height": scaffold_content.group_collaboration.collaboration_visual.image.height,
+              "loading": scaffold_content.group_collaboration.collaboration_visual.image.loading,
+              "position": "right"
+            },
+            "button": {
+              "text": scaffold_content.group_collaboration.button_text or template_translations.cj_template_collaboration_button_text.message,
+              "href": scaffold_content.group_collaboration.button_link.url.href or "",
+              "show_button": false
+            }
+          },
+          {
+            "heading": {
+              "text": scaffold_content.group_content_creation.heading or template_translations.cj_template_content_creation_heading.message
+            },
+            "content": scaffold_content.group_content_creation.content or template_translations.cj_template_content_creation_content.message,
+            "image": {
+              "src": scaffold_content.group_content_creation.content_creation_visual.image.src,
+              "alt": scaffold_content.group_content_creation.content_creation_visual.image.alt,
+              "width": scaffold_content.group_content_creation.content_creation_visual.image.width,
+              "height": scaffold_content.group_content_creation.content_creation_visual.image.height,
+              "loading": scaffold_content.group_content_creation.content_creation_visual.image.loading,
+              "position": "left"
+            },
+            "button": {
+              "text": scaffold_content.group_content_creation.button_text or template_translations.cj_template_content_creation_button_text.message,
+              "href": scaffold_content.group_content_creation.button_link.url.href or "",
+              "show_button": false
+            }
+          },
+          {
+            "heading": {
+              "text": scaffold_content.group_multichannel.heading or template_translations.cj_template_multichannel_heading.message
+            },
+            "content": scaffold_content.group_multichannel.content or template_translations.cj_template_multichannel_content.message,
+            "image": {
+              "src": scaffold_content.group_multichannel.multichannel_image_visual.image.src,
+              "alt": scaffold_content.group_multichannel.multichannel_image_visual.image.alt,
+              "width": scaffold_content.group_multichannel.multichannel_image_visual.image.width,
+              "height": scaffold_content.group_multichannel.multichannel_image_visual.image.height,
+              "loading": scaffold_content.group_multichannel.multichannel_image_visual.image.loading,
+              "position": "right"
+            },
+            "button": {
+              "text": scaffold_content.group_multichannel.button_text or template_translations.cj_template_multichannel_button_text.message,
+              "href": scaffold_content.group_multichannel.button_link.url.href or "",
+              "show_button": false
+            }
+          }
+        ]
+      }
+    %}
+
+    {# new sliding case studies  section #}
+
+    {% dnd_section
+      background_color={{ dark_section_1_background_color }}
+    %}
+      {% dnd_module
+        path="../components/modules/TestimonialSlider",
+        groupTestimonial=[
+          {
+            "groupQuote": {
+              "quote": "When First We Feast needed to find the perfect studio location in New York City for their growing media operations, they turned to GreenlightGO for expert guidance. Click here to discover how GreenlightGO's location specialists helped Sean Evans and his team secure an ideal production space that met all their technical requirements and budget constraints."
+            },
+            "groupAuthor": {
+              "authorName": "Sean Evans",
+              "authorTitle": "CEO of First We Feast",
+              "authorImage": {}
+            },
+            "groupImage": {
+              "showImage": true,
+              "image": {
+                "alt": "",
+                "loading": "lazy",
+                "max_height": 300,
+                "max_width": 300,
+                "size_type": "auto_custom_max",
+                "src": get_asset_url("../images/seanevans.jpg")
+              }
+            },
+            "groupLink": {
+              "linkText": template_translations.shared_testimonials_link_text.message,
+              "link": {
+                "url": {
+                  "href": "http://greenlightgo-46222981.hubspotpagebuilder.com/case-studies/first-we-feast-case-study",
+                  "type": "EXTERNAL"
+                },
+                "open_in_new_tab": true,
+                "no_follow": false
+              }
+            }
+          }
+        ],
+        groupStyle={
+          shape: "sharp",
+          cardStyleVariant: "card_variant_2"
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {# CJ test FAQ section #}
+
+    {% include_dnd_partial
+      path="../sections/faq-v2.hubl.html",
+      context={
+        "faqs_v2": [
+          {
+            "title": "What are the benefits of booking through GreenlightGO?",
+            "content": "Book what you need based on your project, and quickly. Every facility and its equipment is vetted to ensure the utmost quality and consistency." 
+          },
+          {
+            "title": "How much does GreenlightGO cost to use?",
+            "content": "GreenlightGO is paid by our trusted network of partner vendors. There is no cost for you to reach out to us."
+          },
+          {
+            "title": "Does GreenlightGO offer 'X'?",
+            "content": "Our team of industry sherpas can help you with virtually any production need you have. When in doubt, reach out to our team free of charge."
+          }
+        ]
+      }
+    %}
+  {# CJ test Dark testimonial card section #}
+
+  {#
+    Context variables
+      - section_variant: The variant of the section style.
+      - testimonials[0-2].quote: The testimonial quote text.
+      - testimonials[0-2].author_name: The name of the testimonial author.
+      - testimonials[0-2].author_title: The title of the testimonial author.
+  #}
+
+  {% include_dnd_partial
+    path="../sections/testimonial-cards-dark-v1.hubl.html",
+    context={
+      "background_color": "#000000",
+      "vertical_spacing": section_vertical_spacing_small,
+      "testimonials": [
+        {
+          "quote": "Production is full of obstacles and complications. But with the GreenlightGO team, we had a partner that was committed to connecting us with the resources to film safely and efficiently. We wouldn't have been able to resume shooting without them.",
+          "author_name": "Karl Frankenfield",
+          "author_title": "Producer @ Younger",
+          "image": get_asset_url("../images/karlfrankenfield.jpg"),
+          "max_height": 80,
+          "max_width": 80
+        },
+        {
+          "quote": "I have now worked with GreenlightGO on several network shows, and I always feel at ease due to the quality of care and level of expertise they bring to each project. From their ability to find the perfect production space to the amount of time and money they save, I always feel fully supported.",
+          "author_name": "Leslie Richardson",
+          "author_title": "Line Producer/ EIC @ Vice Media",
+          "image": get_asset_url("../images/lesleyrichardson.jpg"),
+          "max_height": 80,
+          "max_width": 80
+        },
+        {
+          "quote": "GreenlightGO's team understands the needs and pace of Film / TV Production.  They keep chasing down leads, facilitating paperwork and communication until they get it right.  They've worked a couple absolute miracles for me so they're my first and only recommendation.",
+          "author_name": "Zach Halley",
+          "author_title": "Consulting Producer",
+          "image": get_asset_url("../images/zachhalley.jpg"),
+          "max_height": 80,
+          "max_width": 80
+        }
+      ]
+    }
+  %}
+
+    {# CJ test Contact section #}
+{#
+  Context Variables Used:
+  - context.anchor_id (string): Optional ID for anchor tag navigation
+  - context.background_color (string): Background color for the section
+  - context.heading (string): Main heading text for the section
+  - context.content (string): Main content text below the heading
+  - context.form (object): Form configuration containing:
+      - id (string): ID of the HubSpot form to display
+      - response_type (string): Form response type (e.g., "redirect")
+      - message (string): Response message for the form
+#}
+
+    {% include_dnd_partial
+      path="../sections/contact-dark.hubl.html",
+      context={
+        "background_color": "#000000",
+      }
+    %}
+  {% end_dnd_area %}
+
+{% endblock body %}
+
+{% block footer %}
+  {% global_partial path="./partials/lp-footer.hubl.html" %}
+{% endblock footer %}
