@@ -96,3 +96,51 @@ http://hslocal.net:3000/template/@projects/ElevateThemePublic/unified-theme/temp
 ```
 
 
+The theme uses HubSpot's local development server for real-time preview of your changes. When you run `npm run start` or `yarn yarn-start`, you can view your changes at the local development URL provided by the CLI.
+
+## Creating a child theme based on Elevate
+
+Building a child theme is a great way to extend the functionality of Elevate without having to modify the core theme files. This can be done in either design manager or using the unified theme framework.
+
+### Design manager
+
+1. Create a new theme in design manager
+2. Select "Use blank theme as starting point"
+3. Modify the theme.json file to include `"extends": "@hubspot/elevate"`
+4. Copy Elevate's theme fields.json file (`src/unified-theme/fields.json`) to the root of your new theme.
+5. Add your custom code to the `src/unified-theme` directory.
+
+### Unified theme framework
+
+1. From your cli run `npx @hubspot/create-cms-theme`
+2. Follow the prompts to create a blank unified theme project
+3. Modify the theme.json file to include `"extends": "@hubspot/elevate"`
+4. Copy Elevate'stheme fields.json file (`src/unified-theme/fields.json`) to the root of your new theme.
+
+### Grids functionality
+
+The grids system and related HubL tags are currently only available within the default Elevate theme and can't be used in child themes or custom implementations. Throughout the theme templates, you'll see conditional logic like `{% if grids %} ... {% else %} ...`. When using Elevate as a starting point for development, reference the code within the `{% else %}` blocks, as the grids-specific code will not function outside of the default theme.
+
+### Notable items
+
+In order to override parent theme files from a child theme, you need to ensure that the file you are trying to override exists at the same path in both themes and has the same file name.
+
+
+## Contributing
+
+Note that this theme is maintained by HubSpot. It is configured to sync with an internal repository and was built so that developers can have access to the source code as the theme itself is not available in the design manager.
+
+No PR's will be accepted / merged in here. Instead, we recommend creating issues.
+
+Open issues if you notice any bugs or have feature requests (unofficially supported) -- however, if you notice impactful bugs, the recommended way to get them fixed is to open a ticket with HubSpot's support team (officially supported).
+
+## License
+
+This project is licensed under the Apache-2.0 License - see the LICENSE file for details.
+
+## Support
+
+Learn more about HubSpot CMS:
+- [Building with React on Hubspot](https://developers.hubspot.com/docs/guides/cms/react/overview)
+- Check the [HubSpot Developer Documentation](https://developers.hubspot.com/)
+- Visit the [HubSpot Community](https://community.hubspot.com/)
